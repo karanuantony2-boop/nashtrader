@@ -1,99 +1,196 @@
-<!doctype html>
-<html lang="en" dir="auto" class="light">
-    <head>
-        <!-- Google Tag Manager -->
-        <script>
-            (function (w, d, s, l, i) {
-                w[l] = w[l] || [];
-                w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-                var f = d.getElementsByTagName(s)[0],
-                    j = d.createElement(s),
-                    dl = l != 'dataLayer' ? '&l=' + l : '';
-                j.async = true;
-                j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-                f.parentNode.insertBefore(j, f);
-            })(window, document, 'script', 'dataLayer', 'GTM-KV9538TF');
-        </script>
-        <!-- End Google Tag Manager -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NashTrader - Live Digit Analyzer, Bots & Forex Analysis</title>
+<style>
+*{box-sizing:border-box} body{font-family:Arial,sans-serif;background:#0f172a;color:#fff;margin:0;padding:0}
+.top{background:#020617;padding:18px;text-align:center;position:sticky;top:0;z-index:10}
+.top h1{margin:0;color:#22c55e;font-size:30px} .top p{margin:5px 0 0;opacity:.8;font-size:14px}
+.nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px}
+.nav a{background:#1e293b;color:#fff;padding:10px 14px;border-radius:20px;text-decoration:none;font-size:13px;font-weight:bold}
+.nav a.active{background:#22c55e;color:#000}
+.wrap{max-width:900px;margin:auto;padding:14px}
+.card{background:#1e293b;border-radius:14px;padding:16px;margin:14px 0}
+.card h2{margin:0 0 8px;font-size:19px} .card h3{margin:12px 0 6px}
+.white{background:#fff;color:#111} .white h2,.white h3{color:#111}
+.bear{color:#ef4444;font-weight:bold} .bull{color:#22c55e;font-weight:bold}
+.btn{display:block;background:#22c55e;color:#000;text-align:center;padding:14px;border-radius:10px;font-weight:bold;text-decoration:none;margin:8px 0}
+.btn2{background:#334155;color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap} .row input,.row select{flex:1;padding:10px;border-radius:8px;border:1px solid #cbd5e1;min-width:100px}
+.digits{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+.digit{width:62px;height:62px;border-radius:50%;background:#f1f5f9;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #e2e8f0}
+.digit b{font-size:20px} .digit small{font-size:12px}
+.digit.current{background:#ef4444;color:#fff;border-color:#ef4444}
+.digit.high{background:#dcfce7;border-color:#22c55e} .digit.low{background:#fee2e2;border-color:#ef4444}
+.stat{display:flex;justify-content:space-between;background:#f8fafc;color:#111;padding:10px 12px;border-radius:8px;margin:6px 0;font-weight:bold}
+.stat span:last-child{color:#111}
+.history{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.history span{width:32px;height:32px;border-radius:50%;background:#f1f5f9;color:#111;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:13px}
+.history span.even{background:#dbeafe} .history span.odd{background:#fef9c3}
+input,select{padding:10px;border-radius:8px;border:1px solid #cbd5e1;width:100%;margin:6px 0}
+label{font-size:13px;opacity:.9} .result{background:#dcfce7;color:#111;padding:12px;border-radius:10px;font-weight:bold;margin-top:10px}
+.small{font-size:12px;opacity:.75;line-height:1.6} .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px} @media(max-width:600px){.grid{grid-template-columns:1fr}}
+.level{font-size:14px;line-height:1.9}
+</style>
+</head>
+<body>
+<div class="top"><h1>🟢 NashTrader</h1><p>Live Digit Analyzer • Free Bots • Forex Analysis • Risk Calculator</p></div>
+<div class="nav"><a class="active" href="#analyzer">📊 Digit Analyzer</a><a href="#forex">💱 Forex</a><a href="#bots">🤖 Bots</a><a href="#risk">🧮 Calculator</a></div>
 
-        <meta charset="UTF-8" />
-        <link rel="icon" type="image/svg+xml" href="<%= assetPrefix %>/deriv-logo.svg" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-        <meta name="title" content="Automate Your Trades | Deriv Bot" />
-        <meta
-            name="description"
-            content="Import your current bot or learn how to create a trading bot from scratch with our detailed guides, FAQs, and tutorials. Start with a quick strategy!"
-        />
-        <meta property="og:title" content="Deriv Bot" />
-        <meta
-            property="og:description"
-            content="Import your current bot or learn how to create a trading bot from scratch with our detailed guides, FAQs, and tutorials. Start with a quick strategy!"
-        />
-        <title>Automate Your Trades | Deriv Bot</title>
-        <style>
-            :root {
-                font-size: 62.5%;
-            }
-        </style>
-    </head>
+<div class="wrap">
 
-    <body class="body theme theme--light">
-        <!-- Google Tag Manager (noscript) -->
-        <noscript
-            ><iframe
-                src="https://www.googletagmanager.com/ns.html?id=GTM-KV9538TF"
-                height="0"
-                width="0"
-                style="display: none; visibility: hidden"
-            ></iframe
-        ></noscript>
-        <!-- End Google Tag Manager (noscript) -->
+<!-- DIGIT ANALYZER -->
+<div class="card white" id="analyzer">
+<h2>📊 Live Digit Analysis - Volatility 100</h2>
+<p class="small">Ticks window: <b id="totalTicks">0</b> ticks • Last digit distribution. Like mintpal.site. Updates live from Deriv.</p>
+<div class="row">
+<select id="symbol"><option value="R_100">Volatility 100 (1s)</option><option value="R_75">Volatility 75</option><option value="R_50">Volatility 50</option><option value="R_25">Volatility 25</option><option value="R_10">Volatility 10</option></select>
+<select id="windowSize"><option value="100">Last 100 ticks</option><option value="500">Last 500 ticks</option><option value="1000" selected>Last 1000 ticks</option></select>
+<button onclick="resetTicks()" style="padding:10px 16px;border-radius:8px;background:#ef4444;color:#fff;border:none;font-weight:bold">Reset</button>
+</div>
+<div class="digits" id="digits"></div>
+<div class="stat"><span>Current Digit</span><span id="currentDigit">-</span></div>
+<div class="stat"><span>Most Frequent</span><span id="mostDigit">-</span></div>
+<div class="stat"><span>Least Frequent</span><span id="leastDigit">-</span></div>
+<div class="stat"><span>Even %</span><span id="evenPct">-</span></div>
+<div class="stat"><span>Odd %</span><span id="oddPct">-</span></div>
+<div class="stat"><span>Over 5 %</span><span id="overPct">-</span></div>
+<div class="stat"><span>Under 5 %</span><span id="underPct">-</span></div>
+<h3>Last 20 Digits (Newest First)</h3>
+<div class="history" id="history"></div>
+<p class="small"><b>How to use:</b> If digit 3 is lowest (e.g. 8%), traders look for OVER 3. If digit 5 is highest (e.g. 11.3%), traders look for UNDER 5. This is NOT a guarantee. Always test on Demo.</p>
+<p class="small">Status: <span id="status">Connecting...</span> • Price: <span id="livePrice">-</span></p>
+</div>
 
-        <div id="modal_root" class="modal-root"></div>
-        <div id="popup_root" class="popup-root"></div>
-        <div id="root"></div>
-        <!-- LiveChat script -->
-        <script type="text/javascript" defer>
-            window.__lc = window.__lc || {};
-            window.__lc.license = 12049137;
-            window.__lc.asyncInit = true;
-            (function (n, t, c) {
-                function i(n) {
-                    return e._h ? e._h.apply(null, n) : e._q.push(n);
-                }
-                var e = {
-                    _q: [],
-                    _h: null,
-                    _v: '2.0',
-                    on: function () {
-                        i(['on', c.call(arguments)]);
-                    },
-                    once: function () {
-                        i(['once', c.call(arguments)]);
-                    },
-                    off: function () {
-                        i(['off', c.call(arguments)]);
-                    },
-                    get: function () {
-                        if (!e._h) throw new Error('[LiveChatWidget] You can’t use getters before load.');
-                        return i(['get', c.call(arguments)]);
-                    },
-                    call: function () {
-                        i(['call', c.call(arguments)]);
-                    },
-                    init: function () {
-                        setTimeout(() => {
-                            var n = t.createElement('script');
-                            ((n.async = !0),
-                                (n.type = 'text/javascript'),
-                                (n.src = 'https://cdn.livechatinc.com/tracking.js'),
-                                t.head.appendChild(n));
-                        }, 3000);
-                    },
-                };
-                (!n.__lc.asyncInit && e.init(), (n.LiveChatWidget = n.LiveChatWidget || e));
-            })(window, document, [].slice);
-        </script>
-        <!-- End LiveChat script -->
-    </body>
+<!-- FOREX ANALYSIS -->
+<div class="card" id="forex">
+<h2>💱 Forex Market Analysis - Today</h2>
+<div class="grid">
+<div style="background:#0f172a;padding:12px;border-radius:10px">
+<h3>EUR/USD - 1.0780</h3>
+<p>Trend: <span class="bear">BEARISH ⬇️</span> | RSI: 32</p>
+<p class="level"><b>Resistance:</b> 1.0790 - 1.0834 - 1.0890<br><b>Support:</b> 1.0760 - 1.0730 - 1.0700<br><b>Plan:</b> Sell on pullback to 1.0797, TP 1.0745, SL 1.0815<br><b>News:</b> ECB Decision Thu - Be careful</p>
+</div>
+<div style="background:#0f172a;padding:12px;border-radius:10px">
+<h3>GOLD XAU/USD - $3,707</h3>
+<p>Trend: <span class="bear">BEARISH ⬇️</span> | RSI: 45</p>
+<p class="level"><b>Resistance:</b> 3,766 - 3,802<br><b>Support:</b> 3,667 - 3,642 - 3,605<br><b>Pivot:</b> 3,703.70<br><b>Plan:</b> Sell on pullback to 3,720, TP 3,690, SL 3,738</p>
+</div>
+</div>
+<div style="background:#0f172a;padding:12px;border-radius:10px;margin-top:10px">
+<h3>GBP/USD - 1.2900</h3>
+<p>Trend: <span class="bear">BEARISH ⬇️</span> | RSI: 31 | <b>Support:</b> 1.2900 - 1.2850 | <b>Resistance:</b> 1.2970 - 1.3040 | <b>Plan:</b> Sell below 1.2900, TP 1.2850</p>
+</div>
+<p class="small">Update this section every morning with new numbers. I can give you daily numbers if you ask me.</p>
+</div>
+
+<!-- BOTS -->
+<div class="card" id="bots">
+<h2>🤖 Free Bots - Download</h2>
+<div style="background:#0f172a;padding:14px;border-radius:10px;margin-bottom:10px">
+<h3>Smart Trend EA - MT5 (Forex)</h3>
+<p class="small">MA 9 Cross MA 21 • EUR/USD M15 • Lot 0.01 • SL 50 pips • TP 100 pips</p>
+<a class="btn" href="#">⬇️ Download SmartTrendEA (.mq5)</a>
+<p class="small">How to use: MT5 > F4 MetaEditor > Paste code > Compile > Drag to EUR/USD M15 chart > Allow Algo Trading</p>
+</div>
+<div style="background:#0f172a;padding:14px;border-radius:10px">
+<h3>Smart Sniper Bot - Deriv (Volatility)</h3>
+<p class="small">Volatility 100 • Even/Odd • Stake $0.35 • Martingale x2.1 • Max 5 steps</p>
+<a class="btn" href="#">⬇️ Download SmartSniper (.xml)</a>
+<p class="small">How to use: Open Deriv Bot > Load Strategy > Select XML file > Run on Demo first</p>
+</div>
+<p class="small">To make download work: Upload your .mq5 and .xml files to GitHub, then replace # with the file link.</p>
+</div>
+
+<!-- RISK CALCULATOR -->
+<div class="card white" id="risk">
+<h2>🧮 Risk Calculator</h2>
+<label>Account Balance ($)</label><input id="bal" type="number" value="100" oninput="calcRisk()">
+<label>Risk Per Trade (%)</label><input id="riskPct" type="number" value="2" oninput="calcRisk()">
+<label>Stop Loss (pips) - For Forex</label><input id="slPips" type="number" value="50" oninput="calcRisk()">
+<label>Stake for Deriv Digit Trade ($)</label><input id="derivStake" type="number" value="0.35" oninput="calcRisk()">
+<div class="result" id="riskResult">Enter your balance to calculate...</div>
+<p class="small"><b>Rule:</b> Never risk more than 2% per trade. If balance is $100, max loss per trade = $2.</p>
+</div>
+
+<p style="text-align:center" class="small">NashTrader © 2026 • Disclaimer: Trading involves risk. This site is education, not financial advice. No bot guarantees profit. Test on Demo first.</p>
+</div>
+
+<script>
+// --- DIGIT ANALYZER LOGIC ---
+let ticks = [];
+let maxWindow = 1000;
+let currentSymbol = 'R_100';
+let ws = null;
+function connect(symbol){
+  if(ws) ws.close();
+  document.getElementById('status').innerText = 'Connecting to ' + symbol + '...';
+  ws = new WebSocket('wss://ws.binaryws.com/websockets/v3?app_id=1089');
+  ws.onopen = () => { ws.send(JSON.stringify({ticks: symbol, subscribe: 1})); document.getElementById('status').innerText = 'Live ✅'; };
+  ws.onmessage = (msg) => {
+    let data = JSON.parse(msg.data);
+    if(data.tick){
+      let priceStr = data.tick.quote.toString();
+      document.getElementById('livePrice').innerText = priceStr;
+      let lastDigit = parseInt(priceStr.slice(-1));
+      if(isNaN(lastDigit)) return;
+      ticks.push(lastDigit);
+      if(ticks.length > maxWindow) ticks.shift();
+      updateUI(lastDigit);
+    }
+  };
+  ws.onerror = () => { document.getElementById('status').innerText = 'Connection error - refresh page'; };
+}
+document.getElementById('symbol').addEventListener('change', e => { currentSymbol = e.target.value; ticks=[]; connect(currentSymbol); });
+document.getElementById('windowSize').addEventListener('change', e => { maxWindow = parseInt(e.target.value); if(ticks.length > maxWindow) ticks = ticks.slice(-maxWindow); });
+function resetTicks(){ ticks=[]; updateUI('-'); }
+function updateUI(current){
+  let counts = [0,0,0,0,0,0,0,0,0,0];
+  ticks.forEach(d => counts[d]++);
+  let maxC = Math.max(...counts), minC = Math.min(...counts);
+  let html = '';
+  counts.forEach((c,i) => {
+    let pct = ticks.length ? (c/ticks.length*100).toFixed(1) : '0.0';
+    let cls = 'digit';
+    if(i === current) cls += ' current';
+    else if(ticks.length>20 && c===maxC) cls += ' high';
+    else if(ticks.length>20 && c===minC) cls += ' low';
+    html += `<div class="${cls}"><b>${i}</b><small>${pct}%</small></div>`;
+  });
+  document.getElementById('digits').innerHTML = html;
+  document.getElementById('totalTicks').innerText = ticks.length;
+  document.getElementById('currentDigit').innerText = current;
+  if(ticks.length){
+    let most = counts.indexOf(maxC), least = counts.indexOf(minC);
+    document.getElementById('mostDigit').innerText = most + ' (' + (maxC/ticks.length*100).toFixed(1) + '%)';
+    document.getElementById('leastDigit').innerText = least + ' (' + (minC/ticks.length*100).toFixed(1) + '%)';
+    let even = counts.filter((_,i)=>i%2===0).reduce((a,b)=>a+b,0);
+    let evenPct = even/ticks.length*100;
+    document.getElementById('evenPct').innerText = evenPct.toFixed(1)+'%';
+    document.getElementById('oddPct').innerText = (100-evenPct).toFixed(1)+'%';
+    let over = counts.slice(6).reduce((a,b)=>a+b,0);
+    let overPct = over/ticks.length*100;
+    document.getElementById('overPct').innerText = overPct.toFixed(1)+'%';
+    document.getElementById('underPct').innerText = (100-overPct).toFixed(1)+'%';
+    let last20 = [...ticks].reverse().slice(0,20);
+    document.getElementById('history').innerHTML = last20.map(d=>`<span class="${d%2===0?'even':'odd'}">${d}</span>`).join('');
+  }
+}
+// --- RISK CALCULATOR ---
+function calcRisk(){
+  let bal = parseFloat(document.getElementById('bal').value)||0;
+  let rp = parseFloat(document.getElementById('riskPct').value)||0;
+  let sl = parseFloat(document.getElementById('slPips').value)||0;
+  let stake = parseFloat(document.getElementById('derivStake').value)||0;
+  let maxLoss = bal * rp / 100;
+  let lot = sl>0 ? (maxLoss / (sl*10)) : 0;
+  document.getElementById('riskResult').innerHTML = `Max loss per trade: $${maxLoss.toFixed(2)} • Forex Lot Size: ${lot.toFixed(3)} lots for ${sl} pips SL • Deriv Stake: $${stake} = ${(stake/bal*100).toFixed(2)}% of balance ${stake/bal*100>2?'⚠️ TOO HIGH - Reduce stake!':'✅ Safe'}`;
+}
+calcRisk();
+connect(currentSymbol);
+</script>
+</body>
 </html>
+nashtrader.site
